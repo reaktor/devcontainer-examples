@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
+  "name": "Node AI CLI",
+  "image": "node:24-bookworm-slim",
+  "remoteUser": "node",
+  "remoteEnv": {
+    "NPM_CONFIG_PREFIX": "/home/node/.npm-global",
+    "PATH": "/home/node/.npm-global/bin:${containerEnv:PATH}"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "openai.chatgpt",
+        "Anthropic.claude-code"
+      ]
+    }
+  },
+  "postCreateCommand": "mkdir -p /home/node/.npm-global && npm install -g --prefix /home/node/.npm-global @openai/codex @anthropic-ai/claude-code"
+}

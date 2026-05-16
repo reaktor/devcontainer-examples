@@ -15,6 +15,7 @@ Each folder in this repository contains one devcontainer setup. The folders show
 Current examples:
 
 - `simple-node`: a small Node.js LTS setup using only `devcontainer.json`, with VS Code extensions for Codex and Claude Code.
+- `node-ai-cli`: a Node.js LTS setup using only `devcontainer.json`, with VS Code extensions and terminal CLIs for Codex and Claude Code.
 
 A typical example folder may contain files such as:
 
