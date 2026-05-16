@@ -26,7 +26,7 @@ A typical example folder may contain files such as:
 
 The exact files depend on the example.
 
-## Using An Example
+# Using An Example
 
 To add one of these devcontainer setups to a new or existing repository:
 
@@ -41,7 +41,7 @@ For a new repository, create the project files first or copy the devcontainer se
 
 For an existing repository, add `.devcontainer/` alongside the existing project files. Keep project-specific source code, tests, and documentation in their normal locations unless the selected devcontainer example explicitly requires another layout.
 
-## Adapting An Example
+# Adapting An Example
 
 After copying an example, treat it as project configuration:
 
@@ -50,3 +50,16 @@ After copying an example, treat it as project configuration:
 - Prefer clear comments for non-obvious setup choices.
 - Keep secrets out of devcontainer files. Use the secret or environment handling supported by your tooling.
 - Document any required host tools, such as Docker, compatible editors, or private registry access.
+
+## Ports
+
+None of the examples define ports by default. In `devcontainer.json`, `forwardPorts` is usually the preferred setting for development use: it forwards one or more ports from inside the container to the local machine, including services that a devcontainer-compatible tool may not auto-detect.
+
+`appPort` is also available, but it publishes ports more like Docker port publishing. For most cases, prefer `forwardPorts`; use `appPort` only when publishing is specifically needed.
+
+The examples leave both settings unset because the correct ports depend on the project being placed inside the container. We cannot foresee every use case, so add `forwardPorts`, `appPort`, or other port forwarding settings after copying an example into a real project.
+
+## Customizing your Devcontainer
+
+Remember that modifiying the devcontainer files requires that you rebuild the container. Using VS Code on OSX you can execute the rebuild at any point by opening the command palette (Command + Shift + P) and then finding and executing "Dev Containers: Rebuild Container".
+Also keep in mind that if you are working on a team setting, your team members will also have to rebuild their containers in their machines to see the changes.
