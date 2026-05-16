@@ -1,2 +1,47 @@
-# devcontainer-examples
-Collection of simple devcontainers to get you started and a few ideas on how to customise them to your needs
+# Devcontainer Examples
+
+This repository contains simple devcontainer examples that can be used as starting points for project-specific development environments.
+
+Devcontainers are containerized development environments. You can think of them as packaged workspaces that open with the tools and settings needed for development.
+
+Devcontainers are useful when project tooling is complex or when a team wants a repeatable onboarding path. A developer usually needs a containerization tool and an IDE or editor that supports devcontainers. Docker and Visual Studio Code are common choices, but other compatible tools can also be used.
+
+Creating a specialized devcontainer for a project can take time, depending on team and project needs. A basic devcontainer can usually be set up quickly and then improved as requirements become clearer.
+
+## Repository Structure
+
+Each folder in this repository contains one devcontainer setup. The folders show different options, tradeoffs, or tool combinations.
+
+A typical example folder may contain files such as:
+
+- `devcontainer.json`
+- `Dockerfile`
+- `docker-compose.yml`
+- Supporting scripts or configuration files
+
+The exact files depend on the example.
+
+## Using An Example
+
+To add one of these devcontainer setups to a new or existing repository:
+
+1. Choose the example folder that is closest to your project needs.
+2. Create a `.devcontainer/` folder at the root of your target repository.
+3. Copy the files from the chosen example folder into `.devcontainer/`.
+4. Review `devcontainer.json` and adjust names, paths, ports, features, extensions, environment variables, and post-create commands for the target project.
+5. If the example includes a `Dockerfile` or `docker-compose.yml`, check that all referenced file paths are still correct after copying.
+6. Open the target repository with a devcontainer-compatible tool and rebuild the container.
+
+For a new repository, create the project files first or copy the devcontainer setup first. Both approaches work as long as `devcontainer.json` ends up inside `.devcontainer/` at the repository root.
+
+For an existing repository, add `.devcontainer/` alongside the existing project files. Keep project-specific source code, tests, and documentation in their normal locations unless the selected devcontainer example explicitly requires another layout.
+
+## Adapting An Example
+
+After copying an example, treat it as project configuration:
+
+- Remove tools and settings that the project does not need.
+- Add project-specific setup commands only when they are repeatable for the team.
+- Prefer clear comments for non-obvious setup choices.
+- Keep secrets out of devcontainer files. Use the secret or environment handling supported by your tooling.
+- Document any required host tools, such as Docker, compatible editors, or private registry access.
