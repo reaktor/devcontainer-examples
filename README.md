@@ -1,6 +1,6 @@
 # Devcontainer Examples
 
-This repository contains simple devcontainer examples that can be used as starting points for project-specific development environments.
+This repository contains simple devcontainer examples that can be used as starting points for project-specific development environments. It's also a great way to start learning something new that you don't want to setup locally, or even when starting a new project and deciding on the dev-experience part of the ways of working of the team.
 
 Devcontainers are containerized development environments. You can think of them as packaged workspaces that open with the tools and settings needed for development.
 
@@ -8,25 +8,7 @@ Devcontainers are useful when project tooling is complex or when a team wants a 
 
 Creating a specialized devcontainer for a project can take time, depending on team and project needs. A basic devcontainer can usually be set up quickly and then improved as requirements become clearer.
 
-## Repository Structure
-
-Each folder in this repository contains one devcontainer setup. The folders show different options, tradeoffs, or tool combinations.
-
-Current examples:
-
-- `simple-node`: a small Node.js LTS setup using only `devcontainer.json`, with VS Code extensions for Codex and Claude Code.
-- `node-ai-cli`: a Node.js LTS setup using only `devcontainer.json`, with VS Code extensions and terminal CLIs for Codex and Claude Code.
-- `node-react-postgres-ai`: a Node.js LTS setup using a `Dockerfile` and `docker-compose.yml`, with PostgreSQL, React/TypeScript-oriented editor tooling, and AI tools as extensions and CLIs.
-- `dotnet-angular-postgres-ai`: a .NET 10, Angular, and PostgreSQL setup using a `Dockerfile` and `docker-compose.yml`, with AI tools as extensions and CLIs.
-
-A typical example folder may contain files such as:
-
-- `devcontainer.json`
-- `Dockerfile`
-- `docker-compose.yml`
-- Supporting scripts or configuration files
-
-The exact files depend on the example.
+See [CONTENTS.md](CONTENTS.md) for the current example list and [CONTRIBUTING.md](CONTRIBUTING.md) for guidance on adding new examples.
 
 # Using An Example
 
@@ -53,6 +35,10 @@ After copying an example, treat it as project configuration:
 - Keep secrets out of devcontainer files. Use the secret or environment handling supported by your tooling.
 - Document any required host tools, such as Docker, compatible editors, or private registry access.
 
+Remember that modifiying the devcontainer files requires that you rebuild the container. Using VS Code on OSX you can execute the rebuild at any point by opening the command palette (Command + Shift + P) and then finding and executing "Dev Containers: Rebuild Container".
+
+Also keep in mind that if you are working on a team setting, your team members will also have to rebuild their containers in their machines to see the changes.
+
 ## Ports
 
 None of the examples define ports by default. In `devcontainer.json`, `forwardPorts` is usually the preferred setting for development use: it forwards one or more ports from inside the container to the local machine, including services that a devcontainer-compatible tool may not auto-detect.
@@ -60,8 +46,3 @@ None of the examples define ports by default. In `devcontainer.json`, `forwardPo
 `appPort` is also available, but it publishes ports more like Docker port publishing. For most cases, prefer `forwardPorts`; use `appPort` only when publishing is specifically needed.
 
 The examples leave both settings unset because the correct ports depend on the project being placed inside the container. We cannot foresee every use case, so add `forwardPorts`, `appPort`, or other port forwarding settings after copying an example into a real project.
-
-## Customizing your Devcontainer
-
-Remember that modifiying the devcontainer files requires that you rebuild the container. Using VS Code on OSX you can execute the rebuild at any point by opening the command palette (Command + Shift + P) and then finding and executing "Dev Containers: Rebuild Container".
-Also keep in mind that if you are working on a team setting, your team members will also have to rebuild their containers in their machines to see the changes.
