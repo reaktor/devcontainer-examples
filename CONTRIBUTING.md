@@ -49,11 +49,15 @@ Do not store secrets in devcontainer files. Use placeholder local development cr
 
 These are candidate examples that could expand the repository later. Keep the names stable if one of these ideas is promoted into a real example folder.
 
+- `browser-testing-playwright`: Node.js and Playwright browsers for reproducible frontend and end-to-end test environments.
 - `data-science-python`: Python with Jupyter, pandas, Polars, scikit-learn, and optional PostgreSQL client tooling.
 - `go-postgres-redis`: Go API development with PostgreSQL, Redis, Air hot reload, and golangci-lint.
 - `java-spring-postgres`: Java LTS with Spring Boot, Maven or Gradle, and PostgreSQL.
 - `ml-python-gpu`: Python ML setup with CUDA-capable variant notes, PyTorch or TensorFlow guidance, and a CPU fallback.
+- `mobile-flutter-android-lite`: Flutter SDK with Android command-line tools for a lighter mobile development setup.
 - `node-nest-postgres-rabbitmq`: NestJS backend with PostgreSQL and RabbitMQ for service or event-driven projects.
+- `observability-stack`: OpenTelemetry Collector, Prometheus, Grafana, and log or trace tooling for local service observability.
 - `polyglot-monorepo`: Multi-stack repository example with Node plus .NET or Python, PostgreSQL, Redis, shared scripts, and clear workspace conventions.
 - `python-django-postgres-redis`: Django with PostgreSQL, Redis cache or session service, and Celery-ready structure.
 - `rust-postgres`: Rust backend with PostgreSQL, cargo tools, sqlx CLI, rustfmt, and clippy.
+- `terraform-localstack-aws`: Terraform, AWS CLI, and LocalStack for local AWS-style infrastructure development.
