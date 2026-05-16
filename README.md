@@ -2,13 +2,15 @@
 
 This repository contains simple devcontainer examples that can be used as starting points for project-specific development environments. It's also a great way to start learning something new that you don't want to setup locally, or even when starting a new project and deciding on the dev-experience part of the ways of working of the team.
 
-Devcontainers are containerized development environments. You can think of them as packaged workspaces that open with the tools and settings needed for development.
+Devcontainers are containerized development environments. You can think of them as packaged workspaces that open with the tools and settings needed for development. For AI projects, it adds another important benefit: You can let the AI roam free inside the devcontainer without worrying about your files, as long as you don't let it force push into your main branch, whatever damage they do should not impact you directly.
 
-Devcontainers are useful when project tooling is complex or when a team wants a repeatable onboarding path. A developer usually needs a containerization tool and an IDE or editor that supports devcontainers. Docker and Visual Studio Code are common choices, but other compatible tools can also be used.
+Devcontainers are useful when project tooling is complex or when a team wants a repeatable onboarding path. This is very useful, even in non-AI projects. A developer usually needs a containerization tool and an IDE or editor that supports devcontainers. Docker and Visual Studio Code are common choices, but other compatible tools can also be used.
 
 Creating a specialized devcontainer for a project can take time, depending on team and project needs. A basic devcontainer can usually be set up quickly and then improved as requirements become clearer.
 
-See [CONTENTS.md](CONTENTS.md) for the current example list and [CONTRIBUTING.md](CONTRIBUTING.md) for guidance on adding new examples.
+Pro-tip: Clone this repository, open it with your IDE and ask your AI of choice to help you prepare a devcontainer based on the examples and know-how notes for your particular project.
+
+See [CONTENTS.md](CONTENTS.md) for the current example list, [other/](other/) for practical know-how notes, and [CONTRIBUTING.md](CONTRIBUTING.md) for guidance on adding new examples.
 
 # Using An Example
 

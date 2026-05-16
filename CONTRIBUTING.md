@@ -1,6 +1,6 @@
 # Contributing
 
-This repository contains small, practical devcontainer examples. Each example should be easy to inspect, copy, and adapt.
+This repository contains small, practical devcontainer examples. Each example should be easy to inspect, copy, and adapt. Please, feel free to contribute changes to expand the project or correct any mistakes or issues in it.
 
 ## Adding An Example
 
@@ -24,6 +24,8 @@ Each example should have its own README that explains:
 - what tools and services are included
 - how to copy it into a target repository
 - any credentials, ports, volumes, or lifecycle scripts used for local development
+
+Use `other/` for focused know-how files that explain how to get a specific task working without adding a complete devcontainer example. Update `other/README.md` when adding a new know-how file.
 
 ## Validation
 

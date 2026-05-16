@@ -22,3 +22,7 @@ A typical example folder may contain files such as:
 - supporting scripts or configuration files
 
 The exact files depend on the example.
+
+## Other Know-How
+
+The [other/](other/) folder contains practical notes that are not complete examples, such as AI CLI authentication, AI access to host Docker, devcontainer users, rebuild behavior, lifecycle script logs, port forwarding, service connections, and resetting Compose state.
