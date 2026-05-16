@@ -16,6 +16,7 @@ Current examples:
 
 - `simple-node`: a small Node.js LTS setup using only `devcontainer.json`, with VS Code extensions for Codex and Claude Code.
 - `node-ai-cli`: a Node.js LTS setup using only `devcontainer.json`, with VS Code extensions and terminal CLIs for Codex and Claude Code.
+- `node-react-postgres-ai`: a Node.js LTS setup using a `Dockerfile` and `docker-compose.yml`, with PostgreSQL, React/TypeScript-oriented editor tooling, and AI tools as extensions and CLIs.
 
 A typical example folder may contain files such as:
 
