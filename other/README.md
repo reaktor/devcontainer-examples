@@ -13,6 +13,7 @@ These files are not complete devcontainer examples. They are small instructions 
 - [Lifecycle script logs](lifecycle-script-logs.md): how to write post-create and post-start logs that make devcontainer startup failures easier to debug.
 - [Ports and services](ports-and-services.md): how to expose app ports and connect to Compose services from inside a container.
 - [Resetting Compose state](resetting-compose-state.md): how to reset local PostgreSQL, Redis, and cache volumes created by examples.
+- [Shared AI agent skills](shared-ai-skills.md): how to keep one tracked folder of skills and symlink it into each AI CLI so the whole team shares them.
 
 ## Adding Notes
 
