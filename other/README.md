@@ -10,10 +10,15 @@ These files are not complete devcontainer examples. They are small instructions 
 - [AI access to host Docker](ai-docker-host-access.md): how to let tools in a devcontainer use the host Docker daemon, and what security risk that creates.
 - [Devcontainer users and remoteUser](devcontainer-users.md): how to choose the container user, why `vscode` is common, and why running as root should be avoided.
 - [Devcontainer rebuilds](devcontainer-rebuilds.md): when to rebuild, when to reopen, and what changed files usually require.
+- [Environment and secrets](environment-and-secrets.md): how to choose where environment variables belong and how to avoid committing secrets.
+- [Features vs Dockerfile](features-vs-dockerfile.md): when to use devcontainer Features, a Dockerfile, or lifecycle scripts.
 - [Lifecycle script logs](lifecycle-script-logs.md): how to write post-create and post-start logs that make devcontainer startup failures easier to debug.
 - [Ports and services](ports-and-services.md): how to expose app ports and connect to Compose services from inside a container.
 - [Resetting Compose state](resetting-compose-state.md): how to reset local PostgreSQL, Redis, and cache volumes created by examples.
+- [SSH, Git, and GitHub](ssh-git-and-github.md): how to use the host SSH agent for GitHub access from inside a devcontainer.
 - [Shared AI agent skills](shared-ai-skills.md): how to keep one tracked folder of skills and symlink it into each AI CLI so the whole team shares them.
+- [Troubleshooting startup](troubleshooting-startup.md): what to check when a devcontainer fails to build, start, attach, or connect to services.
+- [Workspace mounts and permissions](workspace-mounts-and-permissions.md): how workspace bind mounts, named volumes, cache paths, and file ownership interact.
 
 ## Adding Notes
 

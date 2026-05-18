@@ -25,4 +25,4 @@ The exact files depend on the example.
 
 ## Other Know-How
 
-The [other/](other/) folder contains practical notes that are not complete examples, such as AI CLI authentication, AI access to host Docker, devcontainer users, rebuild behavior, lifecycle script logs, port forwarding, service connections, and resetting Compose state.
+The [other/](other/README.md) folder contains practical notes that are not complete examples, such as AI CLI authentication, AI access to host Docker, devcontainer users, environment variables and secrets, rebuild behavior, Features versus Dockerfiles, lifecycle script logs, port forwarding, service connections, shared AI skills, SSH and GitHub access, troubleshooting startup, workspace mounts and permissions, and resetting Compose state.
