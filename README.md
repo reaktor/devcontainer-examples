@@ -1,3 +1,6 @@
+[![validate](https://github.com/reaktor/devcontainer-examples/actions/workflows/validate.yml/badge.svg)](https://github.com/reaktor/devcontainer-examples/actions/workflows/validate.yml)
+
+
 # Devcontainer Examples
 
 This repository contains simple devcontainer examples that can be used as starting points for project-specific development environments. It's also a great way to start learning something new that you don't want to setup locally, or even when starting a new project and deciding on the dev-experience part of the ways of working of the team.
