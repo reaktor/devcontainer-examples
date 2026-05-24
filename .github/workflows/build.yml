@@ -1,0 +1,19 @@
+name: build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker images
+        run: |
+          for dir in */; do
+            if [ -f "$dir/Dockerfile" ]; then
+              echo "Building $dir"
+              docker build -t "devcontainer-example-test:${dir%/}" "$dir"
+            fi
+          done
