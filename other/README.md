@@ -12,6 +12,8 @@ These files are not complete devcontainer examples. They are small instructions 
 - [Devcontainer rebuilds](devcontainer-rebuilds.md): when to rebuild, when to reopen, and what changed files usually require.
 - [Environment and secrets](environment-and-secrets.md): how to choose where environment variables belong and how to avoid committing secrets.
 - [Features vs Dockerfile](features-vs-dockerfile.md): when to use devcontainer Features, a Dockerfile, or lifecycle scripts.
+- [IDE compatibility](ide-compatibility.md): how devcontainers work with JetBrains IDEs, GitHub Codespaces, Cursor, and Zed, and how to use IDE-specific customizations.
+- [Terminal / no IDE](terminal-no-ide.md): how to use the Dev Container CLI to start a devcontainer and get a shell without an IDE, including Neovim setup.
 - [Lifecycle script logs](lifecycle-script-logs.md): how to write post-create and post-start logs that make devcontainer startup failures easier to debug.
 - [Ports and services](ports-and-services.md): how to expose app ports and connect to Compose services from inside a container.
 - [Resetting Compose state](resetting-compose-state.md): how to reset local PostgreSQL, Redis, and cache volumes created by examples.
