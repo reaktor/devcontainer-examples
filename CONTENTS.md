@@ -11,6 +11,7 @@ Each folder contains one devcontainer setup. The folders show different options,
 - `node-react-postgres-ai`: a Node.js LTS setup using a `Dockerfile` and `docker-compose.yml`, with PostgreSQL, React/TypeScript-oriented editor tooling, and AI tools as extensions and CLIs.
 - `node-next-postgres-redis`: a full-stack Next.js setup using a `Dockerfile` and `docker-compose.yml`, with PostgreSQL, Redis, persisted npm and Next.js caches, and AI tools as extensions and CLIs.
 - `dotnet-angular-postgres-ai`: a .NET 10, Angular, and PostgreSQL setup using a `Dockerfile` and `docker-compose.yml`, with AI tools as extensions and CLIs.
+- `python-fastapi-postgres-ai`: a Python 3.12 and PostgreSQL setup using a `Dockerfile` and `docker-compose.yml`, with uv, FastAPI-oriented editor tooling, and AI tools as extensions and CLIs.
 
 ## Example Folder Shape
 
