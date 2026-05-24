@@ -1,5 +1,4 @@
-[![validate](https://github.com/reaktor/devcontainer-examples/actions/workflows/validate.yml/badge.svg)](https://github.com/reaktor/devcontainer-examples/actions/workflows/validate.yml)
-
+[![validate](https://github.com/reaktor/devcontainer-examples/actions/workflows/validate.yml/badge.svg)](https://github.com/reaktor/devcontainer-examples/actions/workflows/validate.yml) [![build](https://github.com/reaktor/devcontainer-examples/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/reaktor/devcontainer-examples/actions/workflows/build.yml)
 
 # Devcontainer Examples
 
