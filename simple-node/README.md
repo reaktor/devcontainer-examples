@@ -1,6 +1,7 @@
 # Simple Node
 
 This example uses a single `devcontainer.json` file with the official Node.js LTS Docker image.
+
 ## Included
 
 - Node.js 24 LTS on Debian Bookworm slim: `node:24-bookworm-slim`

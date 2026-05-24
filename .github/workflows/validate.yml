@@ -1,0 +1,33 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate devcontainer.json files
+        run: |
+          find . -name "devcontainer.json" -not -path "./.git/*" | while read f; do
+            echo "Checking $f"
+            jq empty "$f"
+          done
+
+      - name: Validate shell scripts
+        run: |
+          find . -name "*.sh" -not -path "./.git/*" | while read f; do
+            echo "Checking $f"
+            bash -n "$f"
+          done
+
+      - name: Validate docker-compose files
+        run: |
+          find . -name "docker-compose.yml" -not -path "./.git/*" | while read f; do
+            echo "Checking $f"
+            docker compose -f "$f" config > /dev/null
+          done
