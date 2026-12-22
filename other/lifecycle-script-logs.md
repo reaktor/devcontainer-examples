@@ -54,6 +54,20 @@ Keep logs useful but not noisy:
 
 Avoid logging secrets, tokens, private environment variable values, or full `.env` contents.
 
+## Keep Optional Steps From Stopping Startup
+
+With `set -e`, one failing command ends the script. If `postCreateCommand` fails, `postStartCommand` does not run either, so an optional step can leave the container half configured.
+
+Let optional steps print a warning instead:
+
+```sh
+if ! pre-commit install; then
+  echo "[post-create] WARNING: pre-commit install failed, hooks are not installed" >&2
+fi
+```
+
+Keep required steps, such as dependency installs, as hard failures.
+
 ## Git Ignore Note
 
 If logs are written into `.devcontainer/`, add them to the target project's `.gitignore`:

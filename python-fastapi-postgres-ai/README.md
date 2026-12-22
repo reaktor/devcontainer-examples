@@ -9,7 +9,7 @@ It is intended as a starting point for a repository that will contain a FastAPI 
 - Python 3.12 on Debian Bookworm slim, built through `Dockerfile`
 - Git, OpenSSH client, and PostgreSQL client tools
 - uv for Python dependency management
-- Node.js 22 LTS for AI CLI installation
+- Node.js 24 LTS for AI CLI installation
 - PostgreSQL 17 in a separate Compose service
 - PostgreSQL credentials for local development:
   - database: `app`

@@ -59,6 +59,20 @@ The target path must match the user that runs the devcontainer:
 - use `/home/node/.codex` and `/home/node/.claude` when `remoteUser` is `node`
 - use the matching home directory for any other container user
 
+Claude Code also keeps a `~/.claude.json` file next to the `.claude` directory, which the volume does not cover. Move it into the volume with a symlink in `post-start.sh`:
+
+```sh
+touch "${HOME}/.claude/.claude.json"
+ln -sf "${HOME}/.claude/.claude.json" "${HOME}/.claude.json"
+```
+
+A new named volume is owned by `root` when its target path does not exist in the image. Create the directories in the `Dockerfile` so the volumes start with the right owner:
+
+```Dockerfile
+RUN mkdir -p /home/vscode/.codex /home/vscode/.claude \
+    && chown vscode:vscode /home/vscode/.codex /home/vscode/.claude
+```
+
 After changing `mounts`, rebuild the devcontainer and sign in once. The named volumes should then survive normal rebuilds.
 
 ## Volume Considerations
@@ -77,8 +91,8 @@ To inspect or remove these volumes:
 
 ```sh
 docker volume ls
-docker volume rm codex-home-ProjectName-checklist
-docker volume rm claude-home-ProjectName-checklist
+docker volume rm codex-home-ProjectName
+docker volume rm claude-home-ProjectName
 ```
 
 ## Common Fixes

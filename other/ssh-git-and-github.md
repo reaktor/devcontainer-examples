@@ -2,7 +2,7 @@
 
 Devcontainers can use SSH keys from the host machine without copying private keys into the container.
 
-For GitHub, a common macOS pattern is to load the key into the macOS SSH agent, then bind the host agent socket into the devcontainer.
+Load the key into the host SSH agent. Editors such as VS Code then forward that agent into the devcontainer, so `devcontainer.json` usually needs no SSH settings.
 
 ## One-Time Host Setup
 
@@ -46,9 +46,19 @@ ssh -T git@github.com
 
 GitHub does not provide shell access, so a successful response still says that shell access is not provided.
 
-## Mount The SSH Agent
+## Check Agent Forwarding First
 
-Add the host SSH agent socket mount to `devcontainer.json`:
+Open the devcontainer in the editor and run this in its integrated terminal:
+
+```sh
+ssh-add -l
+```
+
+If it lists your key, skip the next section.
+
+## Mount The SSH Agent If It Is Not Forwarded
+
+Some clients do not forward the agent. With Docker Desktop on macOS, add the host SSH agent socket mount to `devcontainer.json`:
 
 ```json
 {
@@ -60,6 +70,8 @@ Add the host SSH agent socket mount to `devcontainer.json`:
   }
 }
 ```
+
+Do not add this when the editor already forwards the agent, because the fixed `SSH_AUTH_SOCK` value can override the forwarded one.
 
 Rebuild the devcontainer after changing `mounts` or `remoteEnv`.
 
@@ -121,7 +133,7 @@ For project-specific identity, omit `--global` and run the commands in the repos
 
 If `ssh-add -l` says no identities are loaded, load the key on the host machine and reopen the devcontainer.
 
-If the socket does not exist inside the container, check that the mount path is supported by the host devcontainer tool and rebuild the container.
+If you mounted the socket and it does not exist inside the container, check that the mount path is supported by the host devcontainer tool and rebuild the container.
 
 If GitHub rejects the key, confirm the public key is added to the correct GitHub account or organization.
 

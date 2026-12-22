@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-workspace="${WORKSPACE_FOLDER:-/workspace}"
-
 echo "[post-start] start"
 
 pg_host="${PGHOST:-postgres}"

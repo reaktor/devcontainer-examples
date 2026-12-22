@@ -19,7 +19,8 @@ claude --version
 if [ -f pyproject.toml ]; then
   uv sync --frozen 2>/dev/null || uv sync
 elif [ -f requirements.txt ]; then
-  uv pip install --system -r requirements.txt
+  [ -d .venv ] || uv venv
+  uv pip install -r requirements.txt
 else
   cat <<'MESSAGE'
 No pyproject.toml or requirements.txt found yet.

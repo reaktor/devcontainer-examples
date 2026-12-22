@@ -14,4 +14,4 @@ This example uses a single `devcontainer.json` file with the official Node.js LT
 
 Copy `devcontainer.json` into a target repository's `.devcontainer/` folder, then rebuild or reopen the project in a devcontainer-compatible editor.
 
-Use this example when a project needs a small Node.js development container without custom image build steps. This is a good starting point for customizing devcontainers to your liking if you're building working on a Node-centric project.
+Use this example when a project needs a small Node.js development container without custom image build steps. This is a good starting point for customizing devcontainers to your liking if you're working on a Node-centric project.
