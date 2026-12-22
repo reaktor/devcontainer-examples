@@ -2,7 +2,7 @@
 
 # Devcontainer Examples
 
-This repository contains simple devcontainer examples that can be used as starting points for project-specific development environments. It's also a great way to start learning something new that you don't want to setup locally, or even when starting a new project and deciding on the dev-experience part of the ways of working of the team.
+This repository contains simple devcontainer examples that can be used as starting points for project-specific development environments. It's also a great way to start learning something new that you don't want to set up locally, or even when starting a new project and deciding on the dev-experience part of the ways of working of the team.
 
 Devcontainers are containerized development environments. You can think of them as packaged workspaces that open with the tools and settings needed for development. For AI projects, it adds another important benefit: You can let the AI roam free inside the devcontainer without worrying about your files, as long as you don't let it force push into your main branch, whatever damage they do should not impact you directly.
 
@@ -36,10 +36,10 @@ After copying an example, treat it as project configuration:
 - Remove tools and settings that the project does not need.
 - Add project-specific setup commands only when they are repeatable for the team.
 - Prefer clear comments for non-obvious setup choices.
-- Keep secrets out of devcontainer files. Use the secret or environment handling supported by your tooling.
+- Keep secrets out of devcontainer files. Forward them from the host instead, as described in [Environment and secrets](other/environment-and-secrets.md).
 - Document any required host tools, such as Docker, compatible editors, or private registry access.
 
-Remember that modifiying the devcontainer files requires that you rebuild the container. Using VS Code on OSX you can execute the rebuild at any point by opening the command palette (Command + Shift + P) and then finding and executing "Dev Containers: Rebuild Container".
+Remember that modifying the devcontainer files requires that you rebuild the container. Using VS Code on macOS you can execute the rebuild at any point by opening the command palette (Command + Shift + P) and then finding and executing "Dev Containers: Rebuild Container".
 
 Also keep in mind that if you are working on a team setting, your team members will also have to rebuild their containers in their machines to see the changes.
 
