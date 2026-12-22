@@ -2,8 +2,14 @@
 set -euo pipefail
 
 workspace="${WORKSPACE_FOLDER:-/workspace}"
+npm_global_prefix="${NPM_CONFIG_PREFIX:-/home/vscode/.npm-global}"
 
 echo "[post-create] start"
+
+# Installed here because a cached image layer would keep an old CLI version.
+npm install -g --prefix "${npm_global_prefix}" \
+  @openai/codex \
+  @anthropic-ai/claude-code
 
 dotnet --info
 node --version
