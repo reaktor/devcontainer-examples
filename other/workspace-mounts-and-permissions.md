@@ -84,6 +84,45 @@ For Node examples, useful cache paths include:
 
 For a different `remoteUser`, adjust the home-directory path. For example, use `/home/vscode/...` when `remoteUser` is `vscode`.
 
+## Dependency Folders On macOS
+
+On macOS, a bind mounted workspace is slower per file than container storage. Large dependency folders such as `node_modules` make this noticeable. A named volume over that one folder keeps it on container storage:
+
+```json
+{
+  "mounts": [
+    "source=node-modules-ProjectName,target=/workspace/node_modules,type=volume"
+  ]
+}
+```
+
+A new volume at this path is owned by `root`. If the image has `sudo`, fix the owner in `post-create.sh` before installing dependencies:
+
+```sh
+sudo chown "$(id -u):$(id -g)" /workspace/node_modules
+```
+
+If the image has no `sudo`, create `/workspace/node_modules` in the `Dockerfile` and set its owner there. A new volume copies that ownership.
+
+The volume hides any `node_modules` folder that exists on the host. Dependencies installed in the container are not visible to host tools.
+
+You can also stop VS Code from watching generated folders:
+
+```json
+{
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "files.watcherExclude": {
+          "**/node_modules/**": true,
+          "**/dist/**": true
+        }
+      }
+    }
+  }
+}
+```
+
 ## Common Problems
 
 If files are created as `root`, check whether the devcontainer is running as `root` or whether a lifecycle script uses elevated permissions.

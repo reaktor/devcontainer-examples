@@ -44,7 +44,7 @@ Use `postCreateCommand` or `scripts/post-create.sh` for setup that should run af
 
 Good lifecycle script tasks include:
 
-- installing user-level CLI tools into a user-owned prefix
+- installing user-level CLI tools into a user-owned prefix, especially AI CLIs that should be current (a cached `Dockerfile` layer keeps the version from the last image build)
 - checking tool versions
 - preparing workspace-local caches
 - printing next-step guidance
@@ -62,6 +62,8 @@ FROM node:24-bookworm-slim
 ```
 
 For global tools, pin versions when the project needs reproducibility. Use floating versions only when the example intentionally wants the latest compatible release.
+
+For Features, the version in the reference controls how much can change. `:1` accepts any 1.x release and `:1.2.3` pins one release. Some devcontainer tools also write a `devcontainer-lock.json` file that records the exact digest. Commit it when the team wants identical Feature versions.
 
 ## Tradeoffs
 
